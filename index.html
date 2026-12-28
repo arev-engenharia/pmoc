@@ -100,4 +100,357 @@
       cursor: pointer;
     }
     .btn-art { background: #0F1F4B; color: #fff; }
-    .btn-drive { background: #1D4ED8; color: #
+    .btn-drive { background: #1D4ED8; color: #fff; }
+    .btn-wpp-top { background: var(--wpp); color: #fff; }
+
+    /* Tabelas */
+    .grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .grid-table th {
+      background: #E2E8F0;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 6px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .grid-table td {
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .badge-wait { background: var(--wait-bg); color: var(--wait); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .btn-ver {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .alert {
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      border-left: 4px solid var(--orange);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #78350F;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+    .normas {
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 10px;
+      color: #0C4A6E;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Chamado Técnico */
+    .chamado-box { border: 1px solid var(--border); border-top: none; padding: 10px; border-radius: 0 0 6px 6px; margin-bottom: 10px; }
+    .form-label { display: block; font-size: 11px; font-weight: 700; color: var(--text); margin: 6px 0 3px; }
+    .form-control { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+    .btn-wpp {
+      width: 100%;
+      background: var(--wpp);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .footer { text-align: center; font-size: 10px; color: var(--muted); padding: 14px 12px 18px; line-height: 1.5; border-top: 1px solid #E2E8F0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo-title">AREV ENGENHARIA</div>
+      <div class="logo-sub">&amp; Soluções Técnicas Ltda.</div>
+      <div class="logo-crea">Eng. Ildo Leite Junior • CREA-SP 5060249802 • ART 2620263795724</div>
+      <div class="badges-top">
+        <span class="pill-ok">PMOC Ativo</span>
+        <span class="pill-sem">Preventiva Semestral (S)</span>
+      </div>
+    </div>
+
+    <div class="switcher" id="switcher"></div>
+
+    <div class="section">
+      <!-- Acesso Rápido Auditoria ANVISA -->
+      <div class="bar">Acesso Rápido — Auditoria e Atendimento</div>
+      <div class="audit-actions">
+        <a id="btnArt" class="btn-action btn-art" href="https://drive.google.com/drive/folders/1xRl0cVjQyyIIZhbjClX7WHe2Zl1updRs" target="_blank">
+          ART nº 2620263795724 / CREA-SP
+        </a>
+        <a id="btnPasta" class="btn-action btn-drive" href="#" target="_blank">
+          Abrir Pasta Digital da Máquina (Drive)
+        </a>
+        <a class="btn-action btn-wpp-top" href="#boxChamado">
+          Abrir Chamado Técnico (WhatsApp)
+        </a>
+      </div>
+
+      <!-- Identificação do Equipamento -->
+      <div class="bar">Identificação do Equipamento</div>
+      <table class="grid-table">
+        <tr>
+          <th style="width:26%;">TAG</th>
+          <th style="width:42%;">Tipo</th>
+          <th style="width:32%;">Capacidade</th>
+        </tr>
+        <tr>
+          <td id="eqTag">AC-01</td>
+          <td>SPLIT HI-WALL</td>
+          <td id="eqCap">9.000 BTU/h</td>
+        </tr>
+        <tr>
+          <th colspan="3">Ambiente / Criticidade Sanitária</th>
+        </tr>
+        <tr>
+          <td colspan="3" id="eqDesc">ADMINISTRATIVO — ÁREA NÃO CRÍTICA</td>
+        </tr>
+        <tr>
+          <th>Fabricante</th>
+          <th>Modelo</th>
+          <th>Tensão / Fluido</th>
+        </tr>
+        <tr>
+          <td>LG</td>
+          <td id="eqMod">USNQ092WSG3</td>
+          <td>220V • R-410A</td>
+        </tr>
+      </table>
+
+      <div id="eqAlerta" class="alert" style="display:none;"></div>
+
+      <div class="normas">
+        <strong>Conformidade Legal:</strong> Lei nº 13.589/2018 • Portaria MS nº 3.523/1998 • ABNT NBR 17037<br />
+        <strong>Rotina:</strong> Limpeza preventiva <strong>SEMESTRAL (S)</strong> + Corretiva sob chamado via QR Code.
+      </div>
+
+      <!-- Últimos Atendimentos -->
+      <div class="bar">Histórico e Próximo Ciclo</div>
+      <table class="grid-table">
+        <tr>
+          <th>Doc.</th>
+          <th>Ref. / O.S.</th>
+          <th>Tipo</th>
+          <th>Data</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td><a id="linkCert" class="btn-ver" href="#" target="_blank">Abrir</a></td>
+          <td id="eqOs">DUA-HIG-02-26</td>
+          <td>Higienização</td>
+          <td id="eqData">04/12/2026</td>
+          <td><span id="eqStatus" class="badge-ok">Realizado</span></td>
+        </tr>
+        <tr>
+          <td><a id="linkCheck" class="btn-ver" href="#" target="_blank">Ver</a></td>
+          <td>PMOC-SEM-01</td>
+          <td>Semestral (S)</td>
+          <td>Jun/2027</td>
+          <td><span class="badge-wait">Programado</span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section" id="boxChamado">
+      <div class="bar bar-orange">Abrir Chamado Técnico (WhatsApp AREV)</div>
+      <div class="chamado-box">
+        <label class="form-label" for="tipoChamado">Ocorrência</label>
+        <select id="tipoChamado" class="form-control">
+          <option value="Não está gelando / baixa eficiência">Não está gelando / baixa eficiência</option>
+          <option value="Vazamento de água">Vazamento de água</option>
+          <option value="Ruído ou vibração anormal">Ruído ou vibração anormal</option>
+          <option value="Não liga / falha elétrica">Não liga / falha elétrica</option>
+          <option value="Odor ou limpeza de filtro">Odor ou limpeza de filtro</option>
+          <option value="Solicitar manutenção semestral (PMOC)">Solicitar manutenção semestral (PMOC)</option>
+        </select>
+        <label class="form-label" for="solicitante">Solicitante</label>
+        <input id="solicitante" class="form-control" type="text" placeholder="Ex.: Sabrina / Dra. Luana" />
+        <label class="form-label" for="obsChamado">Observações</label>
+        <input id="obsChamado" class="form-control" type="text" placeholder="Descreva rapidamente o ocorrido..." />
+        <button class="btn-wpp" onclick="abrirChamado()">Enviar Chamado no WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>Clínica Odontológica Uehara Ltda. (SORRIX Itaquaquecetuba/SP)</strong><br />
+      CNPJ: 57.437.343/0001-35 • Rua Sebastião Ferreira dos Santos, 53 — Centro<br />
+      AREV Engenharia &amp; Soluções Técnicas • CNPJ: 58.284.475/0001-37 • (11) 94035-8154
+    </div>
+  </div>
+
+  <script>
+    const DADOS = {
+      AC01: {
+        tag: "AC-01",
+        desc: "ADMINISTRATIVO — ÁREA NÃO CRÍTICA",
+        cap: "9.000 BTU/h",
+        mod: "USNQ092WSG3",
+        os: "DUA-HIG-02-26",
+        data: "04/12/2026",
+        status: "Realizado",
+        statusClass: "badge-ok",
+        drive: "https://drive.google.com/drive/folders/1xRl0cVjQyyIIZhbjClX7WHe2Zl1updRs",
+        alerta: ""
+      },
+      AC02: {
+        tag: "AC-02",
+        desc: "COMERCIAL / VENDAS — ÁREA NÃO CRÍTICA",
+        cap: "9.000 BTU/h",
+        mod: "USNQ092WSG3",
+        os: "DUA-HIG-03-26",
+        data: "04/12/2026",
+        status: "Realizado",
+        statusClass: "badge-ok",
+        drive: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
+        alerta: ""
+      },
+      AC03: {
+        tag: "AC-03",
+        desc: "RECEPÇÃO — ÁREA NÃO CRÍTICA",
+        cap: "9.000 BTU/h",
+        mod: "USNQ092WSG3",
+        os: "VISTORIA",
+        data: "Dez/2026",
+        status: "Registrado",
+        statusClass: "badge-ok",
+        drive: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
+        alerta: ""
+      },
+      AC04: {
+        tag: "AC-04",
+        desc: "CONSULTÓRIO 1 — ÁREA SEMICRÍTICA",
+        cap: "9.000 BTU/h",
+        mod: "USNQ092WSG3",
+        os: "DUA-HIG-01-26",
+        data: "04/12/2026",
+        status: "Realizado",
+        statusClass: "badge-ok",
+        drive: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
+        alerta: "Área Semicrítica (Aerossóis): Utilizar somente saneantes ANVISA. Proibido lavar filtros em pias clínicas."
+      },
+      AC05: {
+        tag: "AC-05",
+        desc: "CONSULTÓRIO 2 — ÁREA SEMICRÍTICA",
+        cap: "9.000 BTU/h",
+        mod: "USNQ092WSG3",
+        os: "DUA-HIG-06-26",
+        data: "04/12/2026",
+        status: "Realizado",
+        statusClass: "badge-ok",
+        drive: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
+        alerta: "Área Semicrítica (Aerossóis): Utilizar somente saneantes ANVISA. Proibido lavar filtros em pias clínicas."
+      },
+      AC06: {
+        tag: "AC-06",
+        desc: "CONSULTÓRIO 3 — ÁREA SEMICRÍTICA",
+        cap: "9.000 BTU/h",
+        mod: "USNQ092WSG3",
+        os: "VISTORIA",
+        data: "Dez/2026",
+        status: "Registrado",
+        statusClass: "badge-ok",
+        drive: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
+        alerta: "Área Semicrítica (Aerossóis): Utilizar somente saneantes ANVISA. Proibido lavar filtros em pias clínicas."
+      },
+      AC07: {
+        tag: "AC-07",
+        desc: "ESTERILIZAÇÃO E EXPURGO (DIVIDIDO) — ÁREA CRÍTICA",
+        cap: "9.000 BTU/h",
+        mod: "USNQ092WSG3",
+        os: "DUA-HIG-04/05",
+        data: "04/12/2026",
+        status: "Realizado",
+        statusClass: "badge-ok",
+        drive: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
+        alerta: "ALERTA CRÍTICO (Item 05B): Manter o fluxo de ar direcionado da Esterilização (área limpa) para o Expurgo (área suja)."
+      }
+    };
+
+    let atual = "AC01";
+
+    function carregar(codigo) {
+      if (!DADOS[codigo]) codigo = "AC01";
+      atual = codigo;
+      const d = DADOS[codigo];
+      document.getElementById("eqTag").textContent = d.tag;
+      document.getElementById("eqDesc").textContent = d.desc;
+      document.getElementById("eqCap").textContent = d.cap;
+      document.getElementById("eqMod").textContent = d.mod;
+      document.getElementById("eqOs").textContent = d.os;
+      document.getElementById("eqData").textContent = d.data;
+      const st = document.getElementById("eqStatus");
+      st.textContent = d.status;
+      st.className = d.statusClass;
+
+      document.getElementById("btnPasta").textContent = `Abrir Pasta Digital (${d.tag})`;
+      document.getElementById("btnPasta").href = d.drive;
+      document.getElementById("linkCert").href = d.drive;
+      document.getElementById("linkCheck").href = d.drive;
+
+      const al = document.getElementById("eqAlerta");
+      if (d.alerta) {
+        al.textContent = d.alerta;
+        al.style.display = "block";
+      } else {
+        al.style.display = "none";
+      }
+
+      document.querySelectorAll(".sw-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cod === codigo);
+      });
+    }
+
+    function abrirChamado() {
+      const d = DADOS[atual];
+      const tipo = document.getElementById("tipoChamado").value;
+      const nome = document.getElementById("solicitante").value.trim() || "Não informado";
+      const obs = document.getElementById("obsChamado").value.trim() || "Sem observações adicionais.";
+      const texto = `*CHAMADO TÉCNICO — AREV ENGENHARIA*\n*Cliente:* SORRIX Itaquaquecetuba\n*Equipamento:* ${d.tag} (${d.desc})\n*Ocorrência:* ${tipo}\n*Solicitante:* ${nome}\n*Detalhes:* ${obs}`;
+      window.open(`https://wa.me/5511940358154?text=${encodeURIComponent(texto)}`, "_blank");
+    }
+
+    const sw = document.getElementById("switcher");
+    Object.keys(DADOS).forEach(cod => {
+      const btn = document.createElement("button");
+      btn.className = "sw-btn";
+      btn.dataset.cod = cod;
+      btn.textContent = DADOS[cod].tag;
+      btn.onclick = () => carregar(cod);
+      sw.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const paramE = (params.get("E") || "AC01").toUpperCase();
+    carregar(paramE);
+  </script>
+</body>
+</html>
