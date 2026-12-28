@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>AREV Engenharia | PMOC Digital — SORRIX Itaquaquecetuba</title>
   <style>
     :root {
@@ -59,6 +60,10 @@
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 10.5px;
       color: #E2E8F0;
+    }
+    .crea-line, .crea-line a {
+      color: #E2E8F0 !important;
+      text-decoration: none;
     }
 
     .locked-box {
@@ -143,7 +148,7 @@
       vertical-align: middle;
     }
     .table tr:last-child td { border-bottom: none; }
-    .mono { font-weight: 700; color: var(--navy); }
+    .mono { font-weight: 700; color: var(--navy); white-space: nowrap; }
 
     .link-sm {
       color: var(--navy);
@@ -151,9 +156,10 @@
       text-decoration: none;
       border-bottom: 1px solid var(--navy);
       font-size: 11px;
+      white-space: nowrap;
     }
-    .tag-ok { color: var(--ok); font-weight: 700; font-size: 11px; }
-    .tag-wait { color: var(--bronze); font-weight: 700; font-size: 11px; }
+    .tag-ok { color: var(--ok); font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .tag-wait { color: var(--bronze); font-weight: 700; font-size: 11px; white-space: nowrap; }
 
     .alert {
       margin-top: 10px;
@@ -206,6 +212,12 @@
       color: var(--muted);
       line-height: 1.5;
       text-align: center;
+    }
+    .footer a { color: var(--navy); text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 420px) {
+      .table { font-size: 11px; }
+      .table th, .table td { padding: 7px 6px; }
     }
   </style>
 </head>
@@ -337,7 +349,7 @@
 
     <footer class="footer">
       <strong>SORRIX Itaquaquecetuba/SP</strong> — Clínica Odontológica Uehara Ltda. (CNPJ 57.437.343/0001-35)<br />
-      Rua Sebastião Ferreira dos Santos, 53, Centro • AREV Engenharia (CNPJ 58.284.475/0001-37) • (11) 94035-8154
+      Rua Sebastião Ferreira dos Santos, 53, Centro • AREV Engenharia (CNPJ 58.284.475/0001-37) • <a href="tel:+5511940358154">(11) 94035-8154</a>
     </footer>
   </main>
 
