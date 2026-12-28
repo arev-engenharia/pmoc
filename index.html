@@ -61,26 +61,18 @@
       color: #E2E8F0;
     }
 
-    .switcher {
-      display: flex;
-      gap: 6px;
-      padding: 10px 12px;
-      background: var(--subtle);
-      border-bottom: 1px solid var(--line);
-      overflow-x: auto;
+    .locked-box {
+      display: none;
+      margin: 16px 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--err-bg);
+      border: 1px solid #FECACA;
+      color: var(--err);
+      font-size: 12px;
+      line-height: 1.5;
     }
-    .sw-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .sw-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .locked-box strong { display: block; font-size: 13px; margin-bottom: 4px; }
 
     .section { padding: 14px 14px 0; }
     .section-title {
@@ -106,19 +98,6 @@
       text-transform: none;
       letter-spacing: 0;
       white-space: nowrap;
-    }
-
-    .qr-banner {
-      display: none;
-      margin: 12px 14px 0;
-      padding: 9px 11px;
-      border-radius: 6px;
-      font-size: 11px;
-      line-height: 1.45;
-      background: var(--err-bg);
-      color: var(--err);
-      border: 1px solid #FECACA;
-      border-left: 3px solid var(--err);
     }
 
     .actions { display: grid; gap: 8px; }
@@ -250,108 +229,111 @@
       </div>
     </header>
 
-    <div id="qrBanner" class="qr-banner" role="alert"></div>
+    <div id="lockedBox" class="locked-box" role="alert">
+      <strong>Acesso restrito ao QR Code do equipamento</strong>
+      <span id="lockedMsg"></span>
+    </div>
 
-    <nav class="switcher" id="switcher" aria-label="Seleção de equipamentos"></nav>
+    <div id="conteudoAtivo">
+      <section class="section">
+        <div class="section-title">
+          <span>Documentação e Atendimento</span>
+          <span class="status-chip" id="eqChip">QR Ativo</span>
+        </div>
+        <div class="actions">
+          <a id="btnPasta" class="btn btn-primary" href="#" target="_blank" rel="noopener">Abrir Pasta Digital</a>
+          <a class="btn btn-secondary" href="./3_ART_2620263795724.pdf" target="_blank" rel="noopener">ART 2620263795724 / CREA-SP</a>
+        </div>
+      </section>
 
-    <section class="section">
-      <div class="section-title">
-        <span>Documentação e Atendimento</span>
-        <span class="status-chip" id="eqChip">QR Ativo</span>
-      </div>
-      <div class="actions">
-        <a id="btnPasta" class="btn btn-primary" href="#" target="_blank" rel="noopener">Abrir Pasta Digital (AC-01)</a>
-        <a class="btn btn-secondary" href="./3_ART_2620263795724.pdf" target="_blank" rel="noopener">ART 2620263795724 / CREA-SP</a>
-      </div>
-    </section>
+      <section class="section">
+        <div class="section-title"><span>Identificação do Ativo</span></div>
+        <table class="table">
+          <tbody>
+            <tr>
+              <th>TAG</th>
+              <td class="mono" id="eqTag">AC-01</td>
+              <th>Capacidade</th>
+              <td id="eqCap">9.000 BTU/h</td>
+            </tr>
+            <tr>
+              <th>Ambiente</th>
+              <td colspan="3" id="eqDesc">ADMINISTRATIVO — ÁREA NÃO CRÍTICA</td>
+            </tr>
+            <tr>
+              <th>Fabricante</th>
+              <td>LG</td>
+              <th>Modelo</th>
+              <td id="eqMod">USNQ092WSG3</td>
+            </tr>
+            <tr>
+              <th>Sistema</th>
+              <td colspan="3">Split Hi-Wall • 220V • Fluido R-410A</td>
+            </tr>
+          </tbody>
+        </table>
 
-    <section class="section">
-      <div class="section-title"><span>Identificação do Ativo</span></div>
-      <table class="table">
-        <tbody>
-          <tr>
-            <th>TAG</th>
-            <td class="mono" id="eqTag">AC-01</td>
-            <th>Capacidade</th>
-            <td id="eqCap">9.000 BTU/h</td>
-          </tr>
-          <tr>
-            <th>Ambiente</th>
-            <td colspan="3" id="eqDesc">ADMINISTRATIVO — ÁREA NÃO CRÍTICA</td>
-          </tr>
-          <tr>
-            <th>Fabricante</th>
-            <td>LG</td>
-            <th>Modelo</th>
-            <td id="eqMod">USNQ092WSG3</td>
-          </tr>
-          <tr>
-            <th>Sistema</th>
-            <td colspan="3">Split Hi-Wall • 220V • Fluido R-410A</td>
-          </tr>
-        </tbody>
-      </table>
+        <div id="eqAlerta" class="alert"></div>
 
-      <div id="eqAlerta" class="alert"></div>
+        <div class="legal">
+          Conformidade: Lei nº 13.589/2018, Portaria MS nº 3.523/1998 e ABNT NBR 17037. A ART 2620263795724 refere-se à elaboração técnica do PMOC.
+        </div>
+      </section>
 
-      <div class="legal">
-        Conformidade: Lei nº 13.589/2018, Portaria MS nº 3.523/1998 e ABNT NBR 17037. A ART 2620263795724 refere-se à elaboração técnica do PMOC.
-      </div>
-    </section>
+      <section class="section">
+        <div class="section-title"><span>Histórico e Programação</span></div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Ref. / O.S.</th>
+              <th>Tipo</th>
+              <th>Data</th>
+              <th>Status</th>
+              <th>Doc.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono" id="eqOs">DUA-HIG-02-26</td>
+              <td>Higienização</td>
+              <td id="eqData">04/12/2026</td>
+              <td><span class="tag-ok" id="eqStatus">Realizado</span></td>
+              <td><a id="linkCert" class="link-sm" href="#" target="_blank" rel="noopener">Abrir</a></td>
+            </tr>
+            <tr>
+              <td class="mono">PMOC-SEM-01</td>
+              <td>Semestral (S)</td>
+              <td>Jun/2027</td>
+              <td><span class="tag-wait">Programado</span></td>
+              <td><a id="linkCheck" class="link-sm" href="#" target="_blank" rel="noopener">Ver</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-    <section class="section">
-      <div class="section-title"><span>Histórico e Programação</span></div>
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Ref. / O.S.</th>
-            <th>Tipo</th>
-            <th>Data</th>
-            <th>Status</th>
-            <th>Doc.</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="mono" id="eqOs">DUA-HIG-02-26</td>
-            <td>Higienização</td>
-            <td id="eqData">04/12/2026</td>
-            <td><span class="tag-ok" id="eqStatus">Realizado</span></td>
-            <td><a id="linkCert" class="link-sm" href="#" target="_blank" rel="noopener">Abrir</a></td>
-          </tr>
-          <tr>
-            <td class="mono">PMOC-SEM-01</td>
-            <td>Semestral (S)</td>
-            <td>Jun/2027</td>
-            <td><span class="tag-wait">Programado</span></td>
-            <td><a id="linkCheck" class="link-sm" href="#" target="_blank" rel="noopener">Ver</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <section class="section" id="chamado">
+        <div class="section-title"><span>Chamado Técnico (WhatsApp)</span></div>
+        <div class="form-box">
+          <label class="label" for="tipoChamado">Ocorrência</label>
+          <select id="tipoChamado" class="input">
+            <option value="Não está gelando / baixa eficiência">Não está gelando / baixa eficiência</option>
+            <option value="Vazamento de água">Vazamento de água</option>
+            <option value="Ruído ou vibração anormal">Ruído ou vibração anormal</option>
+            <option value="Não liga / falha elétrica">Não liga / falha elétrica</option>
+            <option value="Odor ou limpeza de filtro">Odor ou limpeza de filtro</option>
+            <option value="Solicitar manutenção semestral (PMOC)">Solicitar manutenção semestral (PMOC)</option>
+          </select>
 
-    <section class="section" id="chamado">
-      <div class="section-title"><span>Chamado Técnico (WhatsApp)</span></div>
-      <div class="form-box">
-        <label class="label" for="tipoChamado">Ocorrência</label>
-        <select id="tipoChamado" class="input">
-          <option value="Não está gelando / baixa eficiência">Não está gelando / baixa eficiência</option>
-          <option value="Vazamento de água">Vazamento de água</option>
-          <option value="Ruído ou vibração anormal">Ruído ou vibração anormal</option>
-          <option value="Não liga / falha elétrica">Não liga / falha elétrica</option>
-          <option value="Odor ou limpeza de filtro">Odor ou limpeza de filtro</option>
-          <option value="Solicitar manutenção semestral (PMOC)">Solicitar manutenção semestral (PMOC)</option>
-        </select>
+          <label class="label" for="solicitante">Solicitante</label>
+          <input id="solicitante" class="input" type="text" placeholder="Ex.: Sabrina / Dra. Luana" />
 
-        <label class="label" for="solicitante">Solicitante</label>
-        <input id="solicitante" class="input" type="text" placeholder="Ex.: Sabrina / Dra. Luana" />
+          <label class="label" for="obsChamado">Observações</label>
+          <input id="obsChamado" class="input" type="text" placeholder="Detalhes adicionais do atendimento" />
 
-        <label class="label" for="obsChamado">Observações</label>
-        <input id="obsChamado" class="input" type="text" placeholder="Detalhes adicionais do atendimento" />
-
-        <button class="btn btn-primary btn-submit" type="button" onclick="abrirChamado()">Enviar Chamado no WhatsApp</button>
-      </div>
-    </section>
+          <button class="btn btn-primary btn-submit" type="button" onclick="abrirChamado()">Enviar Chamado no WhatsApp</button>
+        </div>
+      </section>
+    </div>
 
     <footer class="footer">
       <strong>SORRIX Itaquaquecetuba/SP</strong> — Clínica Odontológica Uehara Ltda. (CNPJ 57.437.343/0001-35)<br />
@@ -443,116 +425,4 @@
         tag: "AC-07",
         desc: "ESTERILIZAÇÃO E EXPURGO (DIVIDIDO) — ÁREA CRÍTICA",
         cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "DUA-HIG-04/05",
-        data: "04/12/2026",
-        status: "Realizado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
-        checklist: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
-        alerta: "Alerta Crítico (Item 05B): manter fluxo de ar direcionado da Esterilização (área limpa) para o Expurgo (área suja)."
-      }
-    };
-
-    let atual = null;
-
-    function extrairCodigo(valor) {
-      if (!valor) return null;
-      const matchParam = valor.match(/[?&]E=([^&#]+)/i);
-      const candidato = matchParam ? decodeURIComponent(matchParam[1]) : valor;
-      const limpo = candidato.toUpperCase().replace(/[^A-Z0-9]/g, "");
-      if (DADOS[limpo]) return limpo;
-      const match = limpo.match(/^AC0?([1-7])$/);
-      return match ? `AC0${match[1]}` : null;
-    }
-
-    function renderizarAtivo(codigo, avisoQr = "") {
-      const d = DADOS[codigo];
-      atual = codigo;
-
-      document.title = `AREV Engenharia | ${d.tag} — SORRIX Itaquaquecetuba`;
-      document.getElementById("eqChip").textContent = `QR ${d.tag}`;
-      document.getElementById("eqTag").textContent = d.tag;
-      document.getElementById("eqDesc").textContent = d.desc;
-      document.getElementById("eqCap").textContent = d.cap;
-      document.getElementById("eqMod").textContent = d.mod;
-      document.getElementById("eqOs").textContent = d.os;
-      document.getElementById("eqData").textContent = d.data;
-
-      const st = document.getElementById("eqStatus");
-      st.textContent = d.status;
-      st.className = d.statusClass;
-
-      document.getElementById("btnPasta").textContent = `Abrir Pasta Digital (${d.tag})`;
-      document.getElementById("btnPasta").href = d.drive;
-      document.getElementById("linkCert").href = d.drive;
-      document.getElementById("linkCheck").href = d.checklist;
-
-      const al = document.getElementById("eqAlerta");
-      if (d.alerta) {
-        al.textContent = d.alerta;
-        al.style.display = "block";
-      } else {
-        al.style.display = "none";
-      }
-
-      const banner = document.getElementById("qrBanner");
-      if (avisoQr) {
-        banner.textContent = avisoQr;
-        banner.style.display = "block";
-      } else {
-        banner.style.display = "none";
-      }
-
-      document.querySelectorAll(".sw-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.cod === codigo);
-      });
-    }
-
-    function selecionarAtivo(codigo, atualizarUrl = false) {
-      renderizarAtivo(codigo, "");
-      if (atualizarUrl) {
-        const url = new URL(window.location.href);
-        url.searchParams.set("E", codigo);
-        window.history.replaceState({}, "", url.toString());
-      }
-    }
-
-    function abrirChamado() {
-      if (!atual || !DADOS[atual]) return;
-      const d = DADOS[atual];
-      const tipo = document.getElementById("tipoChamado").value;
-      const nome = document.getElementById("solicitante").value.trim() || "Não informado";
-      const obs = document.getElementById("obsChamado").value.trim() || "Sem observações adicionais.";
-      const texto = `CHAMADO TÉCNICO — AREV ENGENHARIA\nCliente: SORRIX Itaquaquecetuba\nEquipamento: ${d.tag} (${d.desc})\nOcorrência: ${tipo}\nSolicitante: ${nome}\nDetalhes: ${obs}`;
-      window.open(`https://wa.me/5511940358154?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-    }
-
-    const sw = document.getElementById("switcher");
-    Object.keys(DADOS).forEach(cod => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "sw-btn";
-      btn.dataset.cod = cod;
-      btn.textContent = DADOS[cod].tag;
-      btn.onclick = () => selecionarAtivo(cod, true);
-      sw.appendChild(btn);
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    const paramRaw = params.get("E");
-    const codigoInicial = extrairCodigo(paramRaw);
-
-    if (codigoInicial) {
-      renderizarAtivo(codigoInicial, "");
-    } else {
-      renderizarAtivo(
-        "AC01",
-        paramRaw
-          ? `Parâmetro de QR Code "${paramRaw}" fora do padrão. Use ?E=AC01 até ?E=AC07; exibindo AC-01 para conferência.`
-          : "Parâmetro de QR Code ausente na URL. Cada etiqueta deve apontar para ?E=AC01 até ?E=AC07."
-      );
-    }
-  </script>
-</body>
-</html>
+        mod: "US
