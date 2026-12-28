@@ -4,554 +4,140 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="format-detection" content="telephone=no" />
-  <title>AREV Engenharia | PMOC Digital — SORRIX Itaquaquecetuba</title>
+  <title>Exemplo Conceitual | AREV Engenharia — PMOC</title>
   <style>
     :root {
       --navy: #0F1F4B;
-      --slate: #334155;
-      --muted: #64748B;
+      --accent: #E67E22;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
       --line: #CBD5E1;
-      --surface: #FFFFFF;
-      --canvas: #F1F5F9;
-      --subtle: #F8FAFC;
-      --bronze: #9A5B13;
-      --bronze-bg: #FEF7EC;
-      --ok: #166534;
+      --text: #1E293B;
+      --muted: #64748B;
       --ok-bg: #ECFDF5;
-      --err: #991B1B;
-      --err-bg: #FEF2F2;
+      --ok-fg: #166534;
+      --warn-bg: #FEF7EC;
+      --warn-fg: #9A5B13;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--canvas); color: var(--slate); padding: 14px 8px 56px; }
+    body { background: var(--bg); color: var(--text); padding: 14px 10px 72px; }
+    .wrap { max-width: 460px; margin: 0 auto; display: grid; gap: 12px; }
 
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 31, 75, 0.08);
+    .top {
+      background: var(--navy); color: #fff; border-radius: 12px; padding: 14px;
+      border-bottom: 3px solid var(--accent);
     }
-
-    .header {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 16px;
-      border-bottom: 3px solid var(--bronze);
-    }
-    .brand-row { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      height: 44px;
-      width: auto;
-      max-width: 156px;
-      object-fit: contain;
-      background: #FFFFFF;
-      padding: 4px 8px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-    .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.15; }
-    .brand-text p { font-size: 11px; color: #CBD5E1; margin-top: 2px; }
-    .crea-line {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 10.5px;
-      color: #E2E8F0;
-    }
-    .crea-line, .crea-line a {
-      color: #E2E8F0 !important;
-      text-decoration: none;
-    }
-
-    .locked-box {
-      display: none;
-      margin: 16px 14px;
-      padding: 14px;
-      border-radius: 8px;
-      background: var(--err-bg);
-      border: 1px solid #FECACA;
-      color: var(--err);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-    .locked-box strong { display: block; font-size: 13px; margin-bottom: 4px; }
-
-    .section { padding: 14px 12px 0; }
-    .section-title {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--navy);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .status-chip {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid #BBF7D0;
-      text-transform: none;
-      letter-spacing: 0;
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .top h1 { font-size: 15px; letter-spacing: 0.4px; }
+    .top p { font-size: 11px; color: #CBD5E1; margin-top: 2px; }
+    .badge {
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(230, 126, 34, 0.2); color: #FDBA74; border: 1px solid rgba(230, 126, 34, 0.5);
       white-space: nowrap;
     }
 
-    .actions { display: grid; gap: 8px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px; display: grid; gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title { font-size: 12px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px; }
+    .kpi span { display: block; font-size: 10px; color: var(--muted); }
+    .kpi strong { font-size: 12px; color: var(--navy); }
+
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--navy);
-      cursor: pointer;
-      width: 100%;
+      border: 1px solid var(--navy); border-radius: 8px; padding: 9px 10px;
+      font-size: 11.5px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer;
     }
-    .btn-primary { background: var(--navy); color: #FFFFFF; }
-    .btn-secondary { background: var(--surface); color: var(--navy); }
+    .btn-fill { background: var(--navy); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--navy); }
 
-    .table {
-      width: 100%;
-      table-layout: fixed;
-      border-collapse: collapse;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      font-size: 12px;
-    }
-    .table th {
-      background: var(--subtle);
-      color: var(--muted);
-      font-size: 9.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      text-align: left;
-      padding: 7px 6px;
-      border-bottom: 1px solid var(--line);
-    }
-    .table td {
-      padding: 8px 6px;
-      border-bottom: 1px solid #E2E8F0;
-      color: var(--slate);
-      vertical-align: middle;
-      overflow-wrap: anywhere;
-    }
-    .table tr:last-child td { border-bottom: none; }
-    .mono { font-weight: 700; color: var(--navy); white-space: nowrap; overflow-wrap: normal; }
+    .os-bar { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th, td { padding: 6px 5px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+    th { color: var(--muted); font-size: 10px; }
+    .code-st { font-weight: 700; color: var(--ok-fg); text-align: center; white-space: nowrap; }
+    .legenda { font-size: 10px; color: var(--muted); }
 
-    .hist-table th:nth-child(1), .hist-table td:nth-child(1) { width: 25%; }
-    .hist-table th:nth-child(2), .hist-table td:nth-child(2) { width: 23%; }
-    .hist-table th:nth-child(3), .hist-table td:nth-child(3) { width: 20%; }
-    .hist-table th:nth-child(4), .hist-table td:nth-child(4) { width: 19%; }
-    .hist-table th:nth-child(5), .hist-table td:nth-child(5) { width: 13%; text-align: center; }
-
-    .link-sm {
-      color: var(--navy);
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1px solid var(--navy);
-      font-size: 10.5px;
-      white-space: nowrap;
-      display: inline-block;
-    }
-    .tag-ok { color: var(--ok); font-weight: 700; font-size: 10.5px; white-space: nowrap; }
-    .tag-wait { color: var(--bronze); font-weight: 700; font-size: 10.5px; white-space: nowrap; }
-
-    .alert {
-      margin-top: 10px;
-      background: var(--bronze-bg);
-      border: 1px solid #F3D19E;
-      border-left: 3px solid var(--bronze);
-      color: #5C370A;
-      font-size: 11px;
-      line-height: 1.45;
-      padding: 9px 11px;
-      border-radius: 4px;
-      display: none;
-    }
-    .legal {
-      margin-top: 10px;
-      font-size: 10.5px;
-      color: var(--muted);
-      line-height: 1.45;
-      padding: 8px 10px;
-      background: var(--subtle);
-      border: 1px solid #E2E8F0;
-      border-radius: 6px;
-    }
-
-    .form-box {
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 11px;
-      background: var(--subtle);
-    }
-    .label { display: block; font-size: 10.5px; font-weight: 700; color: var(--slate); margin: 7px 0 3px; }
-    .label:first-child { margin-top: 0; }
-    .input {
-      width: 100%;
-      padding: 8px 9px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--slate);
-      font-size: 12px;
-    }
-    .btn-submit { margin-top: 10px; }
-
-    .footer {
-      margin-top: 16px;
-      padding: 12px 14px 18px;
-      border-top: 1px solid var(--line);
-      background: var(--subtle);
-      font-size: 10px;
-      color: var(--muted);
-      line-height: 1.5;
-      text-align: center;
-    }
-    .footer a { color: var(--navy); text-decoration: none; font-weight: 600; }
-
-    @media (max-width: 420px) {
-      body { padding: 10px 6px 68px; }
-      .section { padding: 12px 10px 0; }
-      .table { font-size: 10px; }
-      .table th { font-size: 8.5px; padding: 7px 4px; }
-      .table td { padding: 7px 4px; }
-      .link-sm, .tag-ok, .tag-wait { font-size: 9.5px; }
+    details summary {
+      list-style: none; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--navy);
+      padding: 6px 0;
     }
   </style>
 </head>
 <body>
-  <main class="app">
-    <header class="header">
-      <div class="brand-row">
-        <img
-          src="./AREV.jpeg"
-          alt="Logo AREV Engenharia & Soluções Técnicas"
-          class="brand-logo"
-          onerror="this.style.display='none';"
-        />
-        <div class="brand-text">
-          <h1>AREV ENGENHARIA</h1>
-          <p>Soluções Técnicas • PMOC &amp; Rastreabilidade</p>
+  <div class="wrap">
+    <header class="top">
+      <div class="top-row">
+        <div>
+          <h1>AREV ENGENHARIA • PMOC</h1>
+          <p>CREA-SP 5060249802 • ART 2620263795724</p>
         </div>
-      </div>
-      <div class="crea-line">
-        <span>Eng. Ildo Leite Junior • CREA-SP 5060249802 (RNP 2607931738)</span>
+        <span class="badge">AC-01 • EXEMPLO</span>
       </div>
     </header>
 
-    <div id="lockedBox" class="locked-box" role="alert">
-      <strong>Acesso restrito ao QR Code do equipamento</strong>
-      <span id="lockedMsg"></span>
-    </div>
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">Status Operacional</span>
+        <span class="pill-ok">Sem pendências abertas</span>
+      </div>
+      <div class="grid-2">
+        <div class="kpi"><span>Criticidade</span><strong>Área Não Crítica</strong></div>
+        <div class="kpi"><span>Última Preventiva</span><strong>04/12/2026 (OK)</strong></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-fill" href="#os">+ Abrir Chamado</a>
+        <a class="btn btn-ghost" href="#chk">Ver Checklist</a>
+      </div>
+    </section>
 
-    <div id="conteudoAtivo">
-      <section class="section">
-        <div class="section-title">
-          <span>Documentação e Atendimento</span>
-          <span class="status-chip" id="eqChip">QR Ativo</span>
-        </div>
-        <div class="actions">
-          <a id="btnPasta" class="btn btn-primary" href="#" target="_blank" rel="noopener">Abrir Pasta Digital</a>
-          <a class="btn btn-secondary" href="./3_ART_2620263795724.pdf" target="_blank" rel="noopener">ART 2620263795724 / CREA-SP</a>
-        </div>
-      </section>
+    <section class="card" id="os">
+      <div class="os-bar">Ordem de Serviço • DUA-HIG-02-26</div>
+      <div class="grid-2">
+        <div class="kpi"><span>Equipamento</span><strong>LG USNQ092WSG3</strong></div>
+        <div class="kpi"><span>Capacidade</span><strong>9.000 BTU/h • 220V</strong></div>
+      </div>
+      <div class="card-head">
+        <span class="card-title">Medições &amp; Rastreabilidade</span>
+        <span class="pill-warn">FDS ANVISA pendente</span>
+      </div>
+      <div class="grid-2">
+        <div class="kpi"><span>Tensão / Corrente</span><strong>220 V / 4,6 A</strong></div>
+        <div class="kpi"><span>ΔT / Dreno</span><strong>10,5 °C / Livre</strong></div>
+      </div>
+    </section>
 
-      <section class="section">
-        <div class="section-title"><span>Identificação do Ativo</span></div>
-        <table class="table">
-          <tbody>
-            <tr>
-              <th>TAG</th>
-              <td class="mono" id="eqTag">AC-01</td>
-              <th>Capacidade</th>
-              <td id="eqCap">9.000 BTU/h</td>
-            </tr>
-            <tr>
-              <th>Ambiente</th>
-              <td colspan="3" id="eqDesc">ADMINISTRATIVO — ÁREA NÃO CRÍTICA</td>
-            </tr>
-            <tr>
-              <th>Fabricante</th>
-              <td>LG</td>
-              <th>Modelo</th>
-              <td id="eqMod">USNQ092WSG3</td>
-            </tr>
-            <tr>
-              <th>Sistema</th>
-              <td colspan="3">Split Hi-Wall • 220V • Fluido R-410A</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div id="eqAlerta" class="alert"></div>
-
-        <div class="legal">
-          Conformidade: Lei nº 13.589/2018, Portaria MS nº 3.523/1998 e ABNT NBR 17037. A ART 2620263795724 refere-se à elaboração técnica do PMOC.
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-title"><span>Histórico e Programação</span></div>
-        <table class="table hist-table">
-          <thead>
-            <tr>
-              <th>Ref./O.S.</th>
-              <th>Tipo</th>
-              <th>Data</th>
-              <th>Status</th>
-              <th>Doc.</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="mono" id="eqOs">DUA-HIG-02-26</td>
-              <td id="eqTipoHist">Higienização</td>
-              <td id="eqData">04/12/2026</td>
-              <td><span class="tag-ok" id="eqStatus">Realizado</span></td>
-              <td><a id="linkCert" class="link-sm" href="#" target="_blank" rel="noopener">Abrir</a></td>
-            </tr>
-            <tr>
-              <td class="mono">PMOC-SEM-01</td>
-              <td>Semestral</td>
-              <td>Jun/2027</td>
-              <td><span class="tag-wait">Programado</span></td>
-              <td><a id="linkCheck" class="link-sm" href="#" target="_blank" rel="noopener">Ver</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="section" id="chamado">
-        <div class="section-title"><span>Chamado Técnico (WhatsApp)</span></div>
-        <div class="form-box">
-          <label class="label" for="tipoChamado">Ocorrência</label>
-          <select id="tipoChamado" class="input">
-            <option value="Não está gelando / baixa eficiência">Não está gelando / baixa eficiência</option>
-            <option value="Vazamento de água">Vazamento de água</option>
-            <option value="Ruído ou vibração anormal">Ruído ou vibração anormal</option>
-            <option value="Não liga / falha elétrica">Não liga / falha elétrica</option>
-            <option value="Odor ou limpeza de filtro">Odor ou limpeza de filtro</option>
-            <option value="Solicitar manutenção semestral (PMOC)">Solicitar manutenção semestral (PMOC)</option>
-          </select>
-
-          <label class="label" for="solicitante">Solicitante</label>
-          <input id="solicitante" class="input" type="text" placeholder="Ex.: Sabrina / Dra. Luana" />
-
-          <label class="label" for="obsChamado">Observações</label>
-          <input id="obsChamado" class="input" type="text" placeholder="Detalhes adicionais do atendimento" />
-
-          <button class="btn btn-primary btn-submit" type="button" onclick="abrirChamado()">Enviar Chamado no WhatsApp</button>
-        </div>
-      </section>
-    </div>
-
-    <footer class="footer">
-      <strong>SORRIX Itaquaquecetuba/SP</strong> — Clínica Odontológica Uehara Ltda. (CNPJ 57.437.343/0001-35)<br />
-      Rua Sebastião Ferreira dos Santos, 53, Centro • AREV Engenharia (CNPJ 58.284.475/0001-37) • <a href="tel:+5511940358154">(11) 94035-8154</a>
-    </footer>
-  </main>
-
-  <script>
-    const DADOS = {
-      AC01: {
-        tag: "AC-01",
-        desc: "ADMINISTRATIVO — ÁREA NÃO CRÍTICA",
-        cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "DUA-HIG-02-26",
-        tipoHist: "Higienização",
-        data: "04/12/2026",
-        status: "Realizado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1xRl0cVjQyyIIZhbjClX7WHe2Zl1updRs",
-        certificado: "./Certificado_AC-01_Administracao.pdf",
-        checklist: "./Checklist_AC-01_Administracao.pdf",
-        alerta: ""
-      },
-      AC02: {
-        tag: "AC-02",
-        desc: "COMERCIAL / VENDAS — ÁREA NÃO CRÍTICA",
-        cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "DUA-HIG-03-26",
-        tipoHist: "Higienização",
-        data: "04/12/2026",
-        status: "Realizado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
-        certificado: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
-        checklist: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
-        alerta: ""
-      },
-      AC03: {
-        tag: "AC-03",
-        desc: "RECEPÇÃO — ÁREA NÃO CRÍTICA",
-        cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "VISTORIA",
-        tipoHist: "Vistoria",
-        data: "Dez/2026",
-        status: "Registrado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
-        certificado: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
-        checklist: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
-        alerta: ""
-      },
-      AC04: {
-        tag: "AC-04",
-        desc: "CONSULTÓRIO 1 — ÁREA SEMICRÍTICA",
-        cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "DUA-HIG-01-26",
-        tipoHist: "Higienização",
-        data: "04/12/2026",
-        status: "Realizado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
-        certificado: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
-        checklist: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
-        alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
-      },
-      AC05: {
-        tag: "AC-05",
-        desc: "CONSULTÓRIO 2 — ÁREA SEMICRÍTICA",
-        cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "DUA-HIG-06-26",
-        tipoHist: "Higienização",
-        data: "04/12/2026",
-        status: "Realizado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
-        certificado: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
-        checklist: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
-        alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
-      },
-      AC06: {
-        tag: "AC-06",
-        desc: "CONSULTÓRIO 3 — ÁREA SEMICRÍTICA",
-        cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "VISTORIA",
-        tipoHist: "Vistoria",
-        data: "Dez/2026",
-        status: "Registrado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
-        certificado: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
-        checklist: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
-        alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
-      },
-      AC07: {
-        tag: "AC-07",
-        desc: "ESTERILIZAÇÃO E EXPURGO (DIVIDIDO) — ÁREA CRÍTICA",
-        cap: "9.000 BTU/h",
-        mod: "USNQ092WSG3",
-        os: "DUA-HIG-04/05",
-        tipoHist: "Higienização",
-        data: "04/12/2026",
-        status: "Realizado",
-        statusClass: "tag-ok",
-        drive: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
-        certificado: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
-        checklist: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
-        alerta: "Alerta Crítico (Item 05B): manter fluxo de ar direcionado da Esterilização (área limpa) para o Expurgo (área suja)."
-      }
-    };
-
-    let atual = null;
-
-    function extrairCodigo(valor) {
-      if (!valor) return null;
-      const matchParam = valor.match(/[?&]E=([^&#]+)/i);
-      const candidato = matchParam ? decodeURIComponent(matchParam[1]) : valor;
-      const limpo = candidato.toUpperCase().replace(/[^A-Z0-9]/g, "");
-      if (DADOS[limpo]) return limpo;
-      const match = limpo.match(/^AC0?([1-7])$/);
-      return match ? `AC0${match[1]}` : null;
-    }
-
-    function exibirBloqueio(mensagem) {
-      document.getElementById("conteudoAtivo").style.display = "none";
-      const box = document.getElementById("lockedBox");
-      document.getElementById("lockedMsg").textContent = mensagem;
-      box.style.display = "block";
-    }
-
-    function renderizarAtivo(codigo) {
-      const d = DADOS[codigo];
-      atual = codigo;
-
-      document.getElementById("lockedBox").style.display = "none";
-      document.getElementById("conteudoAtivo").style.display = "block";
-
-      document.title = `AREV Engenharia | ${d.tag} — SORRIX Itaquaquecetuba`;
-      document.getElementById("eqChip").textContent = `QR ${d.tag}`;
-      document.getElementById("eqTag").textContent = d.tag;
-      document.getElementById("eqDesc").textContent = d.desc;
-      document.getElementById("eqCap").textContent = d.cap;
-      document.getElementById("eqMod").textContent = d.mod;
-      document.getElementById("eqOs").textContent = d.os;
-      document.getElementById("eqTipoHist").textContent = d.tipoHist;
-      document.getElementById("eqData").textContent = d.data;
-
-      const st = document.getElementById("eqStatus");
-      st.textContent = d.status;
-      st.className = d.statusClass;
-
-      document.getElementById("btnPasta").textContent = `Abrir Pasta Digital (${d.tag})`;
-      document.getElementById("btnPasta").href = d.drive;
-      document.getElementById("linkCert").href = d.certificado;
-      document.getElementById("linkCheck").href = d.checklist;
-
-      const al = document.getElementById("eqAlerta");
-      if (d.alerta) {
-        al.textContent = d.alerta;
-        al.style.display = "block";
-      } else {
-        al.style.display = "none";
-      }
-    }
-
-    function abrirChamado() {
-      if (!atual || !DADOS[atual]) return;
-      const d = DADOS[atual];
-      const tipo = document.getElementById("tipoChamado").value;
-      const nome = document.getElementById("solicitante").value.trim() || "Não informado";
-      const obs = document.getElementById("obsChamado").value.trim() || "Sem observações adicionais.";
-      const texto = `CHAMADO TÉCNICO — AREV ENGENHARIA\nCliente: SORRIX Itaquaquecetuba\nEquipamento: ${d.tag} (${d.desc})\nOcorrência: ${tipo}\nSolicitante: ${nome}\nDetalhes: ${obs}`;
-      window.open(`https://wa.me/5511940358154?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const paramRaw = params.get("E");
-    const codigoInicial = extrairCodigo(paramRaw);
-
-    if (codigoInicial) {
-      renderizarAtivo(codigoInicial);
-    } else {
-      exibirBloqueio(
-        paramRaw
-          ? `Código "${paramRaw}" inválido. Cada etiqueta deve apontar para ?E=AC01 até ?E=AC07.`
-          : "Nenhum equipamento informado na URL. Escaneie o QR Code colado na unidade (ex.: ?E=AC01)."
-      );
-    }
-  </script>
+    <section class="card" id="chk">
+      <div class="card-head">
+        <span class="card-title">Checklist Resumido</span>
+        <span class="pill-ok">Padrão COVISA</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Verificação</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td>Etiqueta TAG / QR Code íntegra</td><td class="code-st">OK</td></tr>
+          <tr><td>02</td><td>Filtro higienizado fora de pia clínica</td><td class="code-st">OK</td></tr>
+          <tr><td>03</td><td>Bandeja, dreno e turbina sem biofilme</td><td class="code-st">CO</td></tr>
+          <tr><td>04</td><td>Fluxo AC-07 (Esterilização → Expurgo)</td><td class="code-st">NA</td></tr>
+        </tbody>
+      </table>
+      <p class="legenda">OK = Conforme • CO = Corrigido • NC = Não Conforme • NA = Não Aplicável</p>
+      <details>
+        <summary>Ver observação técnica da unidade</summary>
+        <p style="font-size:11px; color:var(--muted); line-height:1.45;">
+          Em unidades semicríticas e críticas, manter registro de lote/ANVISA do saneante e anexar a FDS na pasta digital.
+        </p>
+      </details>
+    </section>
+  </div>
 </body>
 </html>
