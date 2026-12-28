@@ -37,7 +37,7 @@
     .header {
       background: var(--navy);
       color: #FFFFFF;
-      padding: 18px 16px 16px;
+      padding: 16px;
       border-bottom: 3px solid var(--bronze);
     }
     .brand-row { display: flex; align-items: center; gap: 12px; }
@@ -59,10 +59,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 10.5px;
       color: #E2E8F0;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
     }
 
     .switcher {
@@ -141,7 +137,6 @@
     }
     .btn-primary { background: var(--navy); color: #FFFFFF; }
     .btn-secondary { background: var(--surface); color: var(--navy); }
-    .btn-neutral { background: var(--subtle); color: var(--slate); border-color: var(--line); }
 
     .table {
       width: 100%;
@@ -252,7 +247,6 @@
       </div>
       <div class="crea-line">
         <span>Eng. Ildo Leite Junior • CREA-SP 5060249802 (RNP 2607931738)</span>
-        <span>ART Elaboração: 2620263795724</span>
       </div>
     </header>
 
@@ -267,8 +261,7 @@
       </div>
       <div class="actions">
         <a id="btnPasta" class="btn btn-primary" href="#" target="_blank" rel="noopener">Abrir Pasta Digital (AC-01)</a>
-        <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1xRl0cVjQyyIIZhbjClX7WHe2Zl1updRs" target="_blank" rel="noopener">ART Elaboração 2620263795724 / CREA-SP</a>
-        <a class="btn btn-neutral" href="#chamado">Registrar Chamado Técnico</a>
+        <a class="btn btn-secondary" href="./3_ART_2620263795724.pdf" target="_blank" rel="noopener">ART 2620263795724 / CREA-SP</a>
       </div>
     </section>
 
@@ -302,7 +295,7 @@
       <div id="eqAlerta" class="alert"></div>
 
       <div class="legal">
-        Conformidade: Lei nº 13.589/2018, Portaria MS nº 3.523/1998 e ABNT NBR 17037. A ART 2620263795724 refere-se à elaboração técnica do PMOC (não à execução de campo pela DuAr).
+        Conformidade: Lei nº 13.589/2018, Portaria MS nº 3.523/1998 e ABNT NBR 17037. A ART 2620263795724 refere-se à elaboração técnica do PMOC.
       </div>
     </section>
 
@@ -378,6 +371,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1xRl0cVjQyyIIZhbjClX7WHe2Zl1updRs",
+        checklist: "./Checklist_AC-01_Administracao.pdf",
         alerta: ""
       },
       AC02: {
@@ -390,6 +384,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
+        checklist: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
         alerta: ""
       },
       AC03: {
@@ -402,6 +397,7 @@
         status: "Registrado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
+        checklist: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
         alerta: ""
       },
       AC04: {
@@ -414,6 +410,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
+        checklist: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
         alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
       },
       AC05: {
@@ -426,6 +423,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
+        checklist: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
         alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
       },
       AC06: {
@@ -438,6 +436,7 @@
         status: "Registrado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
+        checklist: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
         alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
       },
       AC07: {
@@ -450,6 +449,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
+        checklist: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
         alerta: "Alerta Crítico (Item 05B): manter fluxo de ar direcionado da Esterilização (área limpa) para o Expurgo (área suja)."
       }
     };
@@ -467,3 +467,92 @@
     }
 
     function renderizarAtivo(codigo, avisoQr = "") {
+      const d = DADOS[codigo];
+      atual = codigo;
+
+      document.title = `AREV Engenharia | ${d.tag} — SORRIX Itaquaquecetuba`;
+      document.getElementById("eqChip").textContent = `QR ${d.tag}`;
+      document.getElementById("eqTag").textContent = d.tag;
+      document.getElementById("eqDesc").textContent = d.desc;
+      document.getElementById("eqCap").textContent = d.cap;
+      document.getElementById("eqMod").textContent = d.mod;
+      document.getElementById("eqOs").textContent = d.os;
+      document.getElementById("eqData").textContent = d.data;
+
+      const st = document.getElementById("eqStatus");
+      st.textContent = d.status;
+      st.className = d.statusClass;
+
+      document.getElementById("btnPasta").textContent = `Abrir Pasta Digital (${d.tag})`;
+      document.getElementById("btnPasta").href = d.drive;
+      document.getElementById("linkCert").href = d.drive;
+      document.getElementById("linkCheck").href = d.checklist;
+
+      const al = document.getElementById("eqAlerta");
+      if (d.alerta) {
+        al.textContent = d.alerta;
+        al.style.display = "block";
+      } else {
+        al.style.display = "none";
+      }
+
+      const banner = document.getElementById("qrBanner");
+      if (avisoQr) {
+        banner.textContent = avisoQr;
+        banner.style.display = "block";
+      } else {
+        banner.style.display = "none";
+      }
+
+      document.querySelectorAll(".sw-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cod === codigo);
+      });
+    }
+
+    function selecionarAtivo(codigo, atualizarUrl = false) {
+      renderizarAtivo(codigo, "");
+      if (atualizarUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("E", codigo);
+        window.history.replaceState({}, "", url.toString());
+      }
+    }
+
+    function abrirChamado() {
+      if (!atual || !DADOS[atual]) return;
+      const d = DADOS[atual];
+      const tipo = document.getElementById("tipoChamado").value;
+      const nome = document.getElementById("solicitante").value.trim() || "Não informado";
+      const obs = document.getElementById("obsChamado").value.trim() || "Sem observações adicionais.";
+      const texto = `CHAMADO TÉCNICO — AREV ENGENHARIA\nCliente: SORRIX Itaquaquecetuba\nEquipamento: ${d.tag} (${d.desc})\nOcorrência: ${tipo}\nSolicitante: ${nome}\nDetalhes: ${obs}`;
+      window.open(`https://wa.me/5511940358154?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    }
+
+    const sw = document.getElementById("switcher");
+    Object.keys(DADOS).forEach(cod => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sw-btn";
+      btn.dataset.cod = cod;
+      btn.textContent = DADOS[cod].tag;
+      btn.onclick = () => selecionarAtivo(cod, true);
+      sw.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const paramRaw = params.get("E");
+    const codigoInicial = extrairCodigo(paramRaw);
+
+    if (codigoInicial) {
+      renderizarAtivo(codigoInicial, "");
+    } else {
+      renderizarAtivo(
+        "AC01",
+        paramRaw
+          ? `Parâmetro de QR Code "${paramRaw}" fora do padrão. Use ?E=AC01 até ?E=AC07; exibindo AC-01 para conferência.`
+          : "Parâmetro de QR Code ausente na URL. Cada etiqueta deve apontar para ?E=AC01 até ?E=AC07."
+      );
+    }
+  </script>
+</body>
+</html>
