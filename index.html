@@ -41,6 +41,15 @@
       border-bottom: 3px solid var(--bronze);
     }
     .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      max-height: 44px;
+      max-width: 112px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
     .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.15; }
     .brand-text p { font-size: 11px; color: #CBD5E1; margin-top: 2px; }
     .crea-line {
@@ -229,11 +238,12 @@
   <main class="app">
     <header class="header">
       <div class="brand-row">
-        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-label="Logo AREV Engenharia">
-          <rect x="1" y="1" width="40" height="40" rx="6" stroke="#CBD5E1" stroke-width="1.5" fill="#162A63"/>
-          <path d="M21 8L31 32H26.4L24.3 26.8H17.7L15.6 32H11L21 8ZM19.2 22.8H22.8L21 17.8L19.2 22.8Z" fill="#FFFFFF"/>
-          <rect x="11" y="34.5" width="20" height="2" rx="1" fill="#D97706"/>
-        </svg>
+        <img
+          src="./logo-arev.png"
+          alt="Logo AREV Engenharia"
+          class="brand-logo"
+          onerror="this.style.display='none';"
+        />
         <div class="brand-text">
           <h1>AREV ENGENHARIA</h1>
           <p>Soluções Técnicas • PMOC &amp; Rastreabilidade</p>
@@ -445,8 +455,11 @@
 
     let atual = null;
 
-    function normalizarCodigo(valor) {
-      const limpo = (valor || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    function extrairCodigo(valor) {
+      if (!valor) return null;
+      const matchParam = valor.match(/[?&]E=([^&#]+)/i);
+      const candidato = matchParam ? decodeURIComponent(matchParam[1]) : valor;
+      const limpo = candidato.toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (DADOS[limpo]) return limpo;
       const match = limpo.match(/^AC0?([1-7])$/);
       return match ? `AC0${match[1]}` : null;
@@ -527,7 +540,7 @@
 
     const params = new URLSearchParams(window.location.search);
     const paramRaw = params.get("E");
-    const codigoInicial = normalizarCodigo(paramRaw);
+    const codigoInicial = extrairCodigo(paramRaw);
 
     if (codigoInicial) {
       renderizarAtivo(codigoInicial, "");
@@ -535,7 +548,7 @@
       renderizarAtivo(
         "AC01",
         paramRaw
-          ? `Código de QR Code "${paramRaw}" não reconhecido. Use ?E=AC01 até ?E=AC07; exibindo AC-01 apenas para conferência.`
+          ? `Parâmetro de QR Code "${paramRaw}" fora do padrão. Use ?E=AC01 até ?E=AC07; exibindo AC-01 para conferência.`
           : "Parâmetro de QR Code ausente na URL. Cada etiqueta deve apontar para ?E=AC01 até ?E=AC07."
       );
     }
