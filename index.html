@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AREV Engenharia | Gestão de Ativos PMOC — SORRIX Itaquaquecetuba</title>
+  <style>
+    :root {
+      --navy: #0F1F4B;
+      --blue: #1D4ED8;
+      --orange: #D97706;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --wait: #B45309;
+      --wait-bg: #FEF3C7;
+      --wpp: #16A34A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 32px; }
+    .app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.08); }
+
+    /* Cabeçalho Institucional AREV */
+    .header {
+      background: linear-gradient(135deg, #0F1F4B 0%, #1E3A8A 100%);
+      color: #fff;
+      padding: 16px 14px 14px;
+      text-align: center;
+      border-bottom: 4px solid var(--orange);
+    }
+    .logo-title { font-size: 20px; font-weight: 900; letter-spacing: 0.8px; }
+    .logo-sub { font-size: 11px; color: #E2E8F0; margin-top: 2px; }
+    .logo-crea { font-size: 10px; color: #CBD5E1; margin-top: 4px; }
+    .badges-top { display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .pill-ok { background: rgba(21,128,61,0.28); border: 1px solid #4ADE80; color: #BBF7D0; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
+    .pill-sem { background: rgba(217,119,6,0.28); border: 1px solid #FCD34D; color: #FEF3C7; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
+
+    /* Seletor rápido de equipamento (?E=AC01 ... AC07) */
+    .switcher {
+      background: #F8FAFC;
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .sw-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sw-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .section { padding: 12px 12px 4px; }
+    .bar {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 7px 10px;
+      border-radius: 6px 6px 0 0;
+    }
+    .bar-orange { background: #B45309; }
+
+    /* Botões de Auditoria (1 clique) */
+    .audit-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      background: #F8FAFC;
+      margin-bottom: 10px;
+    }
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 11px 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-art { background: #0F1F4B; color: #fff; }
+    .btn-drive { background: #1D4ED8; color: #
