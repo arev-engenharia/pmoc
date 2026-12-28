@@ -353,6 +353,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1xRl0cVjQyyIIZhbjClX7WHe2Zl1updRs",
+        certificado: "./Certificado_AC-01_Administracao.pdf",
         checklist: "./Checklist_AC-01_Administracao.pdf",
         alerta: ""
       },
@@ -366,6 +367,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
+        certificado: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
         checklist: "https://drive.google.com/drive/folders/1S-iOSDAguM5s61gA5LxgITN4sixwQPLO",
         alerta: ""
       },
@@ -379,6 +381,7 @@
         status: "Registrado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
+        certificado: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
         checklist: "https://drive.google.com/drive/folders/1qFWg-tN4VdGg9daLxnjqlgOBB532pMlZ",
         alerta: ""
       },
@@ -392,6 +395,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
+        certificado: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
         checklist: "https://drive.google.com/drive/folders/1o9psK0vxf7KDfwCGUTNCd_faoC-MjsVJ",
         alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
       },
@@ -405,6 +409,7 @@
         status: "Realizado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
+        certificado: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
         checklist: "https://drive.google.com/drive/folders/1o_NK68CUVXaFCjLrqrOrj-Rr6ebIapPh",
         alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
       },
@@ -418,6 +423,7 @@
         status: "Registrado",
         statusClass: "tag-ok",
         drive: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
+        certificado: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
         checklist: "https://drive.google.com/drive/folders/1ssMBceKI02c3-TMzsvsvTyq1GQErdm1f",
         alerta: "Área Semicrítica (Aerossóis): utilizar saneantes ANVISA. Proibido lavar filtros em pias clínicas."
       },
@@ -425,4 +431,94 @@
         tag: "AC-07",
         desc: "ESTERILIZAÇÃO E EXPURGO (DIVIDIDO) — ÁREA CRÍTICA",
         cap: "9.000 BTU/h",
-        mod: "US
+        mod: "USNQ092WSG3",
+        os: "DUA-HIG-04/05",
+        data: "04/12/2026",
+        status: "Realizado",
+        statusClass: "tag-ok",
+        drive: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
+        certificado: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
+        checklist: "https://drive.google.com/drive/folders/1dmmF7ts2IW6LODce2h6KGMsynTvjDNKv",
+        alerta: "Alerta Crítico (Item 05B): manter fluxo de ar direcionado da Esterilização (área limpa) para o Expurgo (área suja)."
+      }
+    };
+
+    let atual = null;
+
+    function extrairCodigo(valor) {
+      if (!valor) return null;
+      const matchParam = valor.match(/[?&]E=([^&#]+)/i);
+      const candidato = matchParam ? decodeURIComponent(matchParam[1]) : valor;
+      const limpo = candidato.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (DADOS[limpo]) return limpo;
+      const match = limpo.match(/^AC0?([1-7])$/);
+      return match ? `AC0${match[1]}` : null;
+    }
+
+    function exibirBloqueio(mensagem) {
+      document.getElementById("conteudoAtivo").style.display = "none";
+      const box = document.getElementById("lockedBox");
+      document.getElementById("lockedMsg").textContent = mensagem;
+      box.style.display = "block";
+    }
+
+    function renderizarAtivo(codigo) {
+      const d = DADOS[codigo];
+      atual = codigo;
+
+      document.getElementById("lockedBox").style.display = "none";
+      document.getElementById("conteudoAtivo").style.display = "block";
+
+      document.title = `AREV Engenharia | ${d.tag} — SORRIX Itaquaquecetuba`;
+      document.getElementById("eqChip").textContent = `QR ${d.tag}`;
+      document.getElementById("eqTag").textContent = d.tag;
+      document.getElementById("eqDesc").textContent = d.desc;
+      document.getElementById("eqCap").textContent = d.cap;
+      document.getElementById("eqMod").textContent = d.mod;
+      document.getElementById("eqOs").textContent = d.os;
+      document.getElementById("eqData").textContent = d.data;
+
+      const st = document.getElementById("eqStatus");
+      st.textContent = d.status;
+      st.className = d.statusClass;
+
+      document.getElementById("btnPasta").textContent = `Abrir Pasta Digital (${d.tag})`;
+      document.getElementById("btnPasta").href = d.drive;
+      document.getElementById("linkCert").href = d.certificado;
+      document.getElementById("linkCheck").href = d.checklist;
+
+      const al = document.getElementById("eqAlerta");
+      if (d.alerta) {
+        al.textContent = d.alerta;
+        al.style.display = "block";
+      } else {
+        al.style.display = "none";
+      }
+    }
+
+    function abrirChamado() {
+      if (!atual || !DADOS[atual]) return;
+      const d = DADOS[atual];
+      const tipo = document.getElementById("tipoChamado").value;
+      const nome = document.getElementById("solicitante").value.trim() || "Não informado";
+      const obs = document.getElementById("obsChamado").value.trim() || "Sem observações adicionais.";
+      const texto = `CHAMADO TÉCNICO — AREV ENGENHARIA\nCliente: SORRIX Itaquaquecetuba\nEquipamento: ${d.tag} (${d.desc})\nOcorrência: ${tipo}\nSolicitante: ${nome}\nDetalhes: ${obs}`;
+      window.open(`https://wa.me/5511940358154?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramRaw = params.get("E");
+    const codigoInicial = extrairCodigo(paramRaw);
+
+    if (codigoInicial) {
+      renderizarAtivo(codigoInicial);
+    } else {
+      exibirBloqueio(
+        paramRaw
+          ? `Código "${paramRaw}" inválido. Cada etiqueta deve apontar para ?E=AC01 até ?E=AC07.`
+          : "Nenhum equipamento informado na URL. Escaneie o QR Code colado na unidade (ex.: ?E=AC01)."
+      );
+    }
+  </script>
+</body>
+</html>
