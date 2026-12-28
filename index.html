@@ -42,11 +42,12 @@
     }
     .brand-row { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      max-height: 44px;
-      max-width: 112px;
+      height: 44px;
+      width: auto;
+      max-width: 156px;
       object-fit: contain;
       background: #FFFFFF;
-      padding: 4px 6px;
+      padding: 4px 8px;
       border-radius: 6px;
       flex-shrink: 0;
     }
@@ -239,8 +240,8 @@
     <header class="header">
       <div class="brand-row">
         <img
-          src="./logo-arev.png"
-          alt="Logo AREV Engenharia"
+          src="./AREV.jpeg"
+          alt="Logo AREV Engenharia & Soluções Técnicas"
           class="brand-logo"
           onerror="this.style.display='none';"
         />
@@ -466,92 +467,3 @@
     }
 
     function renderizarAtivo(codigo, avisoQr = "") {
-      const d = DADOS[codigo];
-      atual = codigo;
-
-      document.title = `AREV Engenharia | ${d.tag} — SORRIX Itaquaquecetuba`;
-      document.getElementById("eqChip").textContent = `QR ${d.tag}`;
-      document.getElementById("eqTag").textContent = d.tag;
-      document.getElementById("eqDesc").textContent = d.desc;
-      document.getElementById("eqCap").textContent = d.cap;
-      document.getElementById("eqMod").textContent = d.mod;
-      document.getElementById("eqOs").textContent = d.os;
-      document.getElementById("eqData").textContent = d.data;
-
-      const st = document.getElementById("eqStatus");
-      st.textContent = d.status;
-      st.className = d.statusClass;
-
-      document.getElementById("btnPasta").textContent = `Abrir Pasta Digital (${d.tag})`;
-      document.getElementById("btnPasta").href = d.drive;
-      document.getElementById("linkCert").href = d.drive;
-      document.getElementById("linkCheck").href = d.drive;
-
-      const al = document.getElementById("eqAlerta");
-      if (d.alerta) {
-        al.textContent = d.alerta;
-        al.style.display = "block";
-      } else {
-        al.style.display = "none";
-      }
-
-      const banner = document.getElementById("qrBanner");
-      if (avisoQr) {
-        banner.textContent = avisoQr;
-        banner.style.display = "block";
-      } else {
-        banner.style.display = "none";
-      }
-
-      document.querySelectorAll(".sw-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.cod === codigo);
-      });
-    }
-
-    function selecionarAtivo(codigo, atualizarUrl = false) {
-      renderizarAtivo(codigo, "");
-      if (atualizarUrl) {
-        const url = new URL(window.location.href);
-        url.searchParams.set("E", codigo);
-        window.history.replaceState({}, "", url.toString());
-      }
-    }
-
-    function abrirChamado() {
-      if (!atual || !DADOS[atual]) return;
-      const d = DADOS[atual];
-      const tipo = document.getElementById("tipoChamado").value;
-      const nome = document.getElementById("solicitante").value.trim() || "Não informado";
-      const obs = document.getElementById("obsChamado").value.trim() || "Sem observações adicionais.";
-      const texto = `CHAMADO TÉCNICO — AREV ENGENHARIA\nCliente: SORRIX Itaquaquecetuba\nEquipamento: ${d.tag} (${d.desc})\nOcorrência: ${tipo}\nSolicitante: ${nome}\nDetalhes: ${obs}`;
-      window.open(`https://wa.me/5511940358154?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-    }
-
-    const sw = document.getElementById("switcher");
-    Object.keys(DADOS).forEach(cod => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "sw-btn";
-      btn.dataset.cod = cod;
-      btn.textContent = DADOS[cod].tag;
-      btn.onclick = () => selecionarAtivo(cod, true);
-      sw.appendChild(btn);
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    const paramRaw = params.get("E");
-    const codigoInicial = extrairCodigo(paramRaw);
-
-    if (codigoInicial) {
-      renderizarAtivo(codigoInicial, "");
-    } else {
-      renderizarAtivo(
-        "AC01",
-        paramRaw
-          ? `Parâmetro de QR Code "${paramRaw}" fora do padrão. Use ?E=AC01 até ?E=AC07; exibindo AC-01 para conferência.`
-          : "Parâmetro de QR Code ausente na URL. Cada etiqueta deve apontar para ?E=AC01 até ?E=AC07."
-      );
-    }
-  </script>
-</body>
-</html>
